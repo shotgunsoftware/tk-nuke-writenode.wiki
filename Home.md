@@ -1,4 +1,4 @@
-Welcome to the Wiki Documentation for this Shotgun Component!
+Welcome to the Wiki Documentation for this Shotgun Pipeline Toolkit Component!
 
 # Documentation
 For general Documentation, see the following page: [[Documentation]]
