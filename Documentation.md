@@ -34,7 +34,7 @@ It's common for studios to use a render farm running job management tools (e.g. 
 
 Whilst we are experimenting with a more complete solution, the following is a minimal bootstrap of the tk-nuke engine so that Shotgun Write Nodes behave as expected.
 
-## init.py
+## Bootstrap the Shotgun Pipeline Toolkit engine using init.py
 
 Nuke will run any `init.py` scripts found in it's plug-in path - see [here http://docs.thefoundry.co.uk/nuke/63/pythondevguide/startup.html
 ] for more details.  
