@@ -1,8 +1,8 @@
-The Nuke Writenode App provides a custom Shotgun Write node which makes it easy to standardise the location where images are rendered to.  It can be configured for each environment.  In addition to the path, the configuration will also determine the node name and render format to be used.
+The Nuke Write Node App provides a custom Shotgun Write node which makes it easy to standardise the location where images are rendered to.  It can be configured for each environment.  In addition to the path, the configuration will also determine the node name and render format to be used.
 
 # General Use
 
-In order to use the Shotgun Write node, save your script as a Toolkit work file first and then create a new node via the Nuke menu. This will create a node which looks similar to a normal write node:
+In order to use the Shotgun Write Node, save your script as a Toolkit work file first and then create a new node via the Nuke menu. This will create a node which looks similar to a normal write node:
 
 <center>
 ![Write Node](images/write_node_creation.png) 
@@ -10,7 +10,7 @@ In order to use the Shotgun Write node, save your script as a Toolkit work file 
 
 Rather than entering a path by hand, you just specify a channel and the Toolkit will compute the rest of the path automatically. You can see the computed path in the UI and open up the location on disk by clicking the *Show in File System* button. The location where the renders are written to depends on the Toolkit configuration.
 
-You can use the value of the channel knob to help differentiate multiple write nodes in a single file.  Channel names are unique within a file, and should be thought of as the name of the Write node.  The label on the node will reflect the channel name and since the channel is used in the filename, you will be able to find the node in a scene that rendered out the file:
+You can use the value of the channel knob to help differentiate multiple write nodes in a single file.  Channel names are unique within a file, and should be thought of as the name of the Write Node.  The label on the node will reflect the channel name and since the channel is used in the filename, you will be able to find the node in a scene that rendered out the file:
 
 <center>
 ![Write Graph](images/write_node_names.png)
@@ -20,7 +20,7 @@ The renders will be versioned and the version number will always follow the curr
 
 # Resetting the render path
 
-The Write node will cache the current path so that it is still valid if the file is opened outside a Toolkit Work Area.  Occasionally, this can mean that the path becomes out of sync and 'locked'.  If the render path is locked then renders created with this Write node cannot be published.
+The Write Node will cache the current path so that it is still valid if the file is opened outside a Toolkit Work Area.  Occasionally, this can mean that the path becomes out of sync and 'locked'.  If the render path is locked then renders created with this Write Node cannot be published.
 
 To reset a render path, either version-up the scene using the Work-files app's 'Version Up Scene' command or select the Write node individually and in the properties, click **Reset Path**:
 
@@ -129,13 +129,13 @@ Return a list of all Shotgun Write Nodes in the current scene.
 
 ### get_node_name()
 
-Return the name of the specified Write node.
+Return the name of the specified Write Node.
 
 `string` get_node_name(`node` node)
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `string` - the name of the node.
 
 **Example**
@@ -155,7 +155,7 @@ Get the name of the configuration profile used by the specified Write node.
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `string` - the profile name for this Write Node as defined by the configuration
 
 **Example**
@@ -169,13 +169,13 @@ Get the name of the configuration profile used by the specified Write node.
 
 ### get_node_render_files()
 
-Get a list of all image files that have been rendered for the specified Write node.
+Get a list of all image files that have been rendered for the specified Write Node.
 
 `list` get_node_render_files(`node` node)
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `list` - a list of the image files rendered by this Write node.
 
 **Example**
@@ -189,13 +189,13 @@ Get a list of all image files that have been rendered for the specified Write no
 
 ### get_node_render_template()
 
-Get the template that determines where rendered images will be written to for the specified Write node as defined in the configuration.
+Get the template that determines where rendered images will be written to for the specified Write Node as defined in the configuration.
 
 `template` get_node_render_template(`node` node)
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `template` - the render template this node is configured to use.
 
 **Example**
@@ -209,13 +209,13 @@ Get the template that determines where rendered images will be written to for th
 
 ### get_node_publish_template()
 
-Get the template that determines where rendered images will be published to for the specified Write node as defined in the configuration.
+Get the template that determines where rendered images will be published to for the specified Write Node as defined in the configuration.
 
 `template` get_node_publish_template(`node` node)
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `template` - the publish template this node is configured to use.
 
 **Example**
@@ -235,7 +235,7 @@ Get the Published File Type to be used when Published files are created for imag
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `string` - the Published File Type this node is configured to use
 
 **Example**
@@ -255,7 +255,7 @@ Get the path that the specified Write node will render images to.
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `string` - the render path for this node
 
 **Example**
@@ -269,13 +269,13 @@ Get the path that the specified Write node will render images to.
 
 ### generate_node_thumbnail()
 
-Generate a thumbnail for the specified Write node.  This will render a frame from the middle of the sequence with a maximum size of 800x800px to a temp file (.png).  It is the responsibility of the caller to clean up this file when it is no longer needed.
+Generate a thumbnail for the specified Write Node.  This will render a frame from the middle of the sequence with a maximum size of 800x800px to a temp file (.png).  It is the responsibility of the caller to clean up this file when it is no longer needed.
 
 `string` generate_node_thumbnail(`node` node)
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `string` - the path to the rendered thumbnail image on disk
 
 **Example**
@@ -289,13 +289,13 @@ Generate a thumbnail for the specified Write node.  This will render a frame fro
 
 ### reset_node_render_path()
 
-Reset the render path for the specified Write node to match the current script.
+Reset the render path for the specified Write Node to match the current script.
 
 `None` reset_node_render_path(`node` node)
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `None` - no value is returned
 
 **Example**
@@ -315,7 +315,7 @@ Determine if the render path for the specified Write node is locked or not.
 
 **Parameters & Return Value** 
 
-* `node` **node** - the Write node to query
+* `node` **node** - the Write Node to query
 * **Returns:** `bool` - True if the render path is locked, otherwise False
 
 **Example**
