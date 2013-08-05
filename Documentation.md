@@ -106,7 +106,7 @@ Deadline can copy Nuke scripts to a temporary location when rendering.  This wil
 
 
 
-Technical Details
+# Technical Details
 
 The following API methods are available on the App:
 
@@ -124,6 +124,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> nodes = a.get_write_nodes()
+```
 
 ### get_node_name(node)
 `str` get_node_name(`str` node)
@@ -137,6 +138,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### get_node_profile_name(node)
 `str` get_node_profile_name(`str` node)
@@ -150,6 +152,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### get_node_render_files(node)
 `list` get_node_render_files(`str` node)
@@ -163,6 +166,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### get_node_render_template(node)
 `template` get_node_render_template(`str` node)
@@ -176,6 +180,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### get_node_publish_template(node)
 `template` get_node_publish_template(`str` node)
@@ -189,6 +194,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### get_node_tank_type(node)
 `str` get_node_tank_type(`str` node)
@@ -202,6 +208,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### get_node_render_path(node)
 `str` get_node_render_path(`str` node)
@@ -215,6 +222,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### generate_node_thumbnail(node)
 `str` generate_node_thumbnail(`str` node)
@@ -228,6 +236,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### reset_node_render_path(node)
 `str` reset_node_render_path(`str` node)
@@ -241,6 +250,7 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
 
 ### is_node_render_path_locked(node)
 `bool` is_node_render_path_locked(`str` node)
@@ -254,3 +264,4 @@ Return a list of all Shotgun Write Nodes in the current scene.
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
 >>> 
+```
