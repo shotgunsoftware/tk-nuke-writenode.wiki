@@ -104,164 +104,225 @@ Deadline can copy Nuke scripts to a temporary location when rendering.  This wil
 1. In Deadline, navigate to Tools > Configure Plugin (In the super user mode) 
 2. Disable the option 'Enable Path Mapping'
 
-
-
 # Technical Details
 
 The following API methods are available on the App:
 
 ### get_write_nodes()
+
 Return a list of all Shotgun Write Nodes in the current scene.
 
 `list` app.get_write_nodes()
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* **Returns:** `list` - a list of Toolkit Write nodes found in the scene
 
 **Example**
 
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> nodes = a.get_write_nodes()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
 ```
 
-### get_node_name(node)
-`str` get_node_name(`str` node)
-<description>
-`list` app.get_write_nodes()
+### get_node_name()
+
+Return the name of the specified Write node.
+
+`string` get_node_name(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `string` - the name of the node.
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_name(nodes[0])
 ```
 
-### get_node_profile_name(node)
-`str` get_node_profile_name(`str` node)
-<description>
-`list` app.get_write_nodes()
+### get_node_profile_name()
+
+Get the name of the configuration profile used by the specified Write node.
+
+`string` get_node_profile_name(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `string` - the profile name for this Write Node as defined by the configuration
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_profile_name(nodes[0])
 ```
 
-### get_node_render_files(node)
-`list` get_node_render_files(`str` node)
-<description>
-`list` app.get_write_nodes()
+### get_node_render_files()
+
+Get a list of all image files that have been rendered for the specified Write node.
+
+`list` get_node_render_files(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `list` - a list of the image files rendered by this Write node.
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_render_files(nodes[0])
 ```
 
-### get_node_render_template(node)
-`template` get_node_render_template(`str` node)
-<description>
-`list` app.get_write_nodes()
+### get_node_render_template()
+
+Get the template that determines where rendered images will be written to for the specified Write node as defined in the configuration.
+
+`template` get_node_render_template(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `template` - the render template this node is configured to use.
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_render_template(nodes[0]) 
 ```
 
-### get_node_publish_template(node)
-`template` get_node_publish_template(`str` node)
-<description>
-`list` app.get_write_nodes()
+### get_node_publish_template()
+
+Get the template that determines where rendered images will be published to for the specified Write node as defined in the configuration.
+
+`template` get_node_publish_template(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `template` - the publish template this node is configured to use.
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_publish_template(nodes[0]) 
 ```
 
-### get_node_tank_type(node)
-`str` get_node_tank_type(`str` node)
-<description>
-`list` app.get_write_nodes()
+### get_node_published_file_type()
+
+Get the Published File Type to be used when Published files are created for images rendered by the specified Write node as defined in the configuration.
+
+`string` get_node_published_file_type(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `string` - the Published File Type this node is configured to use
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_published_file_type(nodes[0]) 
 ```
 
-### get_node_render_path(node)
-`str` get_node_render_path(`str` node)
-<description>
-`list` app.get_write_nodes()
+### get_node_render_path()
+
+Get the path that the specified Write node will render images to.
+
+`string` get_node_render_path(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `string` - the render path for this node
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_render_path(nodes[0]) 
 ```
 
-### generate_node_thumbnail(node)
-`str` generate_node_thumbnail(`str` node)
-<description>
-`list` app.get_write_nodes()
+### generate_node_thumbnail()
+
+Generate a thumbnail for the specified Write node.  This will render a frame from the middle of the sequence with a maximum size of 800x800px to a temp file (.png).  It is the responsibility of the caller to clean up this file when it is no longer needed.
+
+`string` generate_node_thumbnail(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `string` - the path to the rendered thumbnail image on disk
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> nodes = app.get_write_nodes()
+>>> app.generate_node_thumbnail(nodes[0]) 
 ```
 
-### reset_node_render_path(node)
-`str` reset_node_render_path(`str` node)
-<description>
-`list` app.get_write_nodes()
+### reset_node_render_path()
+
+Reset the render path for the specified Write node to match the current script.
+
+`None` reset_node_render_path(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `None` - no value is returned
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> nodes = app.get_write_nodes()
+>>> app.reset_node_render_path(nodes[0]) 
 ```
 
-### is_node_render_path_locked(node)
-`bool` is_node_render_path_locked(`str` node)
-<description>
-`list` app.get_write_nodes()
+### is_node_render_path_locked()
+
+Determine if the render path for the specified Write node is locked or not.
+
+`bool` is_node_render_path_locked(`node` node)
+
 **Parameters & Return Value** 
-* **Returns:** List of Toolkit Write nodes found in the scene
+
+* `node` **node** - the Write node to query
+* **Returns:** `bool` - True if the render path is locked, otherwise False
+
 **Example**
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
 >>> a = eng.apps["tk-nuke-writenode"]
->>> 
+>>> nodes = app.get_write_nodes()
+>>> app.is_node_render_path_locked(nodes[0]) 
 ```
