@@ -32,7 +32,8 @@ To reset a render path, either version-up the scene using the Work-files app's '
 
 The Shotgun Write Node wraps Nuke's built-in write node, so any format supported by Nuke can be used with the app and additional nodes can be added via configuration.  The simplest way to start is to set up a simple Nuke write node with the parameters you want. For the example, let's imagine you are doing 16-bit tifs with LZW compression. If you look at your Nuke script in a text editor, the write node will look something like this:
 
-    Write {
+```
+Write {
     file /Users/ryanmayeda/Desktop/test.%04d.tif
     file_type tiff
     datatype "16 bit"
@@ -41,25 +42,26 @@ The Shotgun Write Node wraps Nuke's built-in write node, so any format supported
     name Write1
     xpos -145
     ypos -61
-    }
+}
+```
+The text will tell you what the parameter names and values you need are. In this case it's `datatype` and `compression`. Next, go into your environment configuration (for example: `/path/to/pipeline/config/env/shot.yml`). Find the area where the `tk-nuke-writenode` app is configured, and add another Write Node, with these two parameters in the `settings`:
 
-The text will tell you what the parameter names and values you need are. In this case it's 'datatype' and 'compression'. Next, go into your environment configuration (ex. /path/to/pipeline/config/env/shot.yml). Find the area where tk-nuke-writenode is configured, and add another write node, with these two parameters in the 'settings'
-
-    tk-nuke-writenode:
-    location: {name: tk-nuke-writenode, type: app_store, version: v0.1.6}
-    template_script_work: nuke_shot_work
-    write_nodes:
-    - file_type: exr
+```yaml
+tk-nuke-writenode:
+  location: {name: tk-nuke-writenode, type: app_store, version: v0.1.6}
+  template_script_work: nuke_shot_work
+  write_nodes:
+  - file_type: exr
     ...
-    - file_type: dpx
+  - file_type: dpx
     ...
-    - file_type: tiff
+  - file_type: tiff
     name: Mono Tif
     publish_template: nuke_shot_render_pub_mono_tif
     render_template: nuke_shot_render_mono_tif
     settings: {datatype: 16 bit, compression: LZW}
     tank_type: Rendered Image
-
+```
 The updated configuration will then result in the additional Shotgun Write Node appearing in Nuke:
 
 <center>
