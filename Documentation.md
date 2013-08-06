@@ -30,8 +30,6 @@ To reset a render path, either version-up the scene using the Work-files app's '
 
 # Adding Another Write Node
 
-You can definitely configure the Tank write node to use tifs instead of exrs or dpxs. As you might guess, any format Nuke's write node supports can be used. Here's how to use tif.
-
 The Shotgun Write Node wraps Nuke's built-in write node, so any format supported by Nuke can be used with the app and additional nodes can be added via configuration.  The simplest way to start is to set up a simple Nuke write node with the parameters you want. For the example, let's imagine you are doing 16-bit tifs with LZW compression. If you look at your Nuke script in a text editor, the write node will look something like this:
 
     Write {
@@ -61,6 +59,12 @@ The text will tell you what the parameter names and values you need are. In this
     render_template: nuke_shot_render_mono_tif
     settings: {datatype: 16 bit, compression: LZW}
     tank_type: Rendered Image
+
+The updated configuration will then result in the additional Shotgun Write Node appearing in Nuke:
+
+<center>
+![Add New](images/write_node_add_new.png)
+</center>
 
 # Render Farm Integration
 
