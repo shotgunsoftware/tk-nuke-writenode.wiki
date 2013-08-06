@@ -46,7 +46,7 @@ The Shotgun Write Node wraps Nuke's built-in write node, so any format supported
 The text will tell you what the parameter names and values you need are. In this case it's 'datatype' and 'compression'. Next, go into your environment configuration (ex. /path/to/pipeline/config/env/shot.yml). Find the area where tk-nuke-writenode is configured, and add another write node, with these two parameters in the 'settings'
 
     tk-nuke-writenode:
-    location: {name: tk-nuke-writenode, type: app_store, version: v0.1.4}
+    location: {name: tk-nuke-writenode, type: app_store, version: v0.1.6}
     template_script_work: nuke_shot_work
     write_nodes:
     - file_type: exr
