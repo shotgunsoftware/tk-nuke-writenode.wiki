@@ -28,7 +28,41 @@ To reset a render path, either version-up the scene using the Work-files app's '
 ![Write Graph](images/write_node_reset_path.png)
 </center>
 
-# Render Farm integration
+# Adding Another Write Node
+
+You can definitely configure the Tank write node to use tifs instead of exrs or dpxs. As you might guess, any format Nuke's write node supports can be used. Here's how to use tif.
+
+The Shotgun Write Node wraps Nuke's built-in write node, so any format supported by Nuke can be used with the app and additional nodes can be added via configuration.  The simplest way to start is to set up a simple Nuke write node with the parameters you want. For the example, let's imagine you are doing 16-bit tifs with LZW compression. If you look at your Nuke script in a text editor, the write node will look something like this:
+
+    Write {
+    file /Users/ryanmayeda/Desktop/test.%04d.tif
+    file_type tiff
+    datatype "16 bit"
+    compression LZW
+    checkHashOnRead false
+    name Write1
+    xpos -145
+    ypos -61
+    }
+
+The text will tell you what the parameter names and values you need are. In this case it's 'datatype' and 'compression'. Next, go into your environment configuration (ex. /path/to/pipeline/config/env/shot.yml). Find the area where tk-nuke-writenode is configured, and add another write node, with these two parameters in the 'settings'
+
+    tk-nuke-writenode:
+    location: {name: tk-nuke-writenode, type: app_store, version: v0.1.4}
+    template_script_work: nuke_shot_work
+    write_nodes:
+    - file_type: exr
+    ...
+    - file_type: dpx
+    ...
+    - file_type: tiff
+    name: Mono Tif
+    publish_template: nuke_shot_render_pub_mono_tif
+    render_template: nuke_shot_render_mono_tif
+    settings: {datatype: 16 bit, compression: LZW}
+    tank_type: Rendered Image
+
+# Render Farm Integration
 
 It's common for studios to use a render farm running job management tools (e.g. Deadline) which would typically launch Nuke directly when rendering.  Because this is outside of the Shotgun environment, the tk-nuke-writenode app and the Write Node gizmo will not be found without some additional help.
 
