@@ -3,6 +3,12 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.11
+Added support for ShotgunWriteNodePlaceholder
+
+*Details:*
+Any ShotgunWriteNodePlaceholders will be converted to  Shotgun Write Nodes using the config setting for passed in name and channel name.
+
 # v0.1.10
 Channel knob is now hidden if the render template doesn't contain a channel key
 
@@ -30,6 +36,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
