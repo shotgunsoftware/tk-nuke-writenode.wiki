@@ -1,4 +1,4 @@
-The Nuke Write Node App provides a custom Shotgun Write node which makes it easy to standardise the location where images are rendered to.  It can be configured for each environment.  In addition to the path, the configuration will also determine the node name and render format to be used.
+The Nuke Write Node App provides a custom Shotgun Write node which makes it easy to standardise the location where images are rendered to.  It can be configured for each environment.  In addition to the path, the configuration will also determine the render format to be used.
 
 # General Use
 
@@ -9,12 +9,6 @@ In order to use the Shotgun Write Node, save your script as a Toolkit work file 
 </center>
 
 Rather than entering a path by hand, you just specify a channel and the Toolkit will compute the rest of the path automatically. You can see the computed path in the UI and open up the location on disk by clicking the *Show in File System* button. The location where the renders are written to depends on the Toolkit configuration.
-
-You can use the value of the channel knob to help differentiate multiple write nodes in a single file.  Channel names are unique within a file, and should be thought of as the name of the Write Node.  The label on the node will reflect the channel name and since the channel is used in the filename, you will be able to find the node in a scene that rendered out the file:
-
-<center>
-![Write Graph](images/write_node_names.png)
-</center>
 
 The renders will be versioned and the version number will always follow the current nuke script version which will be incremented automatically when you publish using Multi Publish.
 
@@ -28,7 +22,7 @@ To reset a render path, either version-up the scene using the Work-files app's '
 ![Write Graph](images/write_node_reset_path.png)
 </center>
 
-# Adding Another Write Node
+# Adding Another Write Node Profile
 
 The Shotgun Write Node wraps Nuke's built-in write node, so any format supported by Nuke can be used with the app and additional nodes can be added via configuration.  The simplest way to start is to set up a simple Nuke write node with the parameters you want. For the example, let's imagine you are doing 16-bit tifs with LZW compression. If you look at your Nuke script in a text editor, the write node will look something like this:
 
@@ -68,7 +62,7 @@ The updated configuration will then result in the additional Shotgun Write Node 
 ![Add New](images/write_node_add_new.png)
 </center>
 
-# Render Farm Integration
+# Render Farm Integration 1
 
 It's common for studios to use a render farm running job management tools (e.g. Deadline) which would typically launch Nuke directly when rendering.  Because this is outside of the Shotgun environment, the tk-nuke-writenode app and the Write Node gizmo will not be found without some additional help.
 
@@ -144,6 +138,25 @@ Deadline can copy Nuke scripts to a temporary location when rendering.  This wil
 1. In Deadline, navigate to Tools > Configure Plugin (In the super user mode) 
 2. Disable the option 'Enable Path Mapping'
 
+# Render Farm Integration 2
+
+If it's not possible to install Toolkit on the render farm then another option available is to convert Shotgun Write nodes to regular Nuke Write nodes before sending the script to be rendered.
+
+To facilitate this, there are two methods available on the `tk-nuke-writenode` app, **convert_to_write_nodes()** and **convert_from_write_nodes()**.
+
+To convert all Shotgun Write nodes in your script to regular Nuke Write nodes, run:
+
+```python
+import sgtk
+eng = sgtk.platform.current_engine()
+app = eng.apps["tk-nuke-writenode"]
+if app:
+    app.convert_to_write_nodes() 
+```
+
+Whilst there is a corresponding **convert_from_write_nodes()** function available, to ensure data integrity it is recommended that this is only used for debugging and not as part of your pipeline.
+
+
 # Technical Details
 
 The following API methods are available on the App:
@@ -207,6 +220,26 @@ Get the name of the configuration profile used by the specified Write node.
 >>> app.get_node_profile_name(nodes[0])
 ```
 
+### get_node_render_path()
+
+Get the path that the specified Write node will render images to.
+
+`string` get_node_render_path(`node` node)
+
+**Parameters & Return Value** 
+
+* `node` **node** - the Write Node to query
+* **Returns:** `string` - the render path for this node
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_render_path(nodes[0]) 
+```
+
 ### get_node_render_files()
 
 Get a list of all image files that have been rendered for the specified Write Node.
@@ -267,6 +300,90 @@ Get the template that determines where rendered images will be published to for 
 >>> app.get_node_publish_template(nodes[0]) 
 ```
 
+### get_node_proxy_render_path()
+
+Get the path that the specified Write node will render proxy images to.
+
+`string` get_node_proxy_render_path(`node` node)
+
+**Parameters & Return Value** 
+
+* `node` **node** - the Write Node to query
+* **Returns:** `string` - the proxy render path for this node
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_proxy_render_path(nodes[0]) 
+```
+
+### get_node_proxy_render_files()
+
+Get a list of all proxy image files that have been rendered for the specified Write Node.
+
+`list` get_node_proxy_render_files(`node` node)
+
+**Parameters & Return Value** 
+
+* `node` **node** - the Write Node to query
+* **Returns:** `list` - a list of the proxy image files rendered by this Write node.
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_proxy_render_files(nodes[0])
+```
+
+### get_node_proxy_render_template()
+
+Get the template that determines where proxy rendered images will be written to for the specified Write Node as defined in the configuration.
+
+If there is no proxy render template configured for the specified node then this will return the regular render template instead.
+
+`template` get_node_proxy_render_template(`node` node)
+
+**Parameters & Return Value** 
+
+* `node` **node** - the Write Node to query
+* **Returns:** `template` - the proxy render template this node is configured to use.
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_proxy_render_template(nodes[0]) 
+```
+
+### get_node_proxy_publish_template()
+
+Get the template that determines where proxy rendered images will be published to for the specified Write Node as defined in the configuration.
+
+If there is no proxy publish template configured for the specified node then this will return the regular publish template instead.
+
+`template` get_node_proxy_publish_template(`node` node)
+
+**Parameters & Return Value** 
+
+* `node` **node** - the Write Node to query
+* **Returns:** `template` - the proxy publish template this node is configured to use.
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> nodes = app.get_write_nodes()
+>>> app.get_node_proxy_publish_template(nodes[0]) 
+```
+
 ### get_node_published_file_type()
 
 Get the Published File Type to be used when Published files are created for images rendered by the specified Write node as defined in the configuration.
@@ -287,26 +404,6 @@ Get the Published File Type to be used when Published files are created for imag
 >>> app.get_node_published_file_type(nodes[0]) 
 ```
 
-### get_node_render_path()
-
-Get the path that the specified Write node will render images to.
-
-`string` get_node_render_path(`node` node)
-
-**Parameters & Return Value** 
-
-* `node` **node** - the Write Node to query
-* **Returns:** `string` - the render path for this node
-
-**Example**
-```python
->>> import sgtk
->>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
->>> nodes = app.get_write_nodes()
->>> app.get_node_render_path(nodes[0]) 
-```
-
 ### generate_node_thumbnail()
 
 Generate a thumbnail for the specified Write Node.  This will render a frame from the middle of the sequence with a maximum size of 800x800px to a temp file (.png).  It is the responsibility of the caller to clean up this file when it is no longer needed.
@@ -322,7 +419,7 @@ Generate a thumbnail for the specified Write Node.  This will render a frame fro
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
+>>> app = eng.apps["tk-nuke-writenode"]
 >>> nodes = app.get_write_nodes()
 >>> app.generate_node_thumbnail(nodes[0]) 
 ```
@@ -342,7 +439,7 @@ Reset the render path for the specified Write Node to match the current script.
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
+>>> app = eng.apps["tk-nuke-writenode"]
 >>> nodes = app.get_write_nodes()
 >>> app.reset_node_render_path(nodes[0]) 
 ```
@@ -362,7 +459,53 @@ Determine if the render path for the specified Write node is locked or not.
 ```python
 >>> import sgtk
 >>> eng = sgtk.platform.current_engine()
->>> a = eng.apps["tk-nuke-writenode"]
+>>> app = eng.apps["tk-nuke-writenode"]
 >>> nodes = app.get_write_nodes()
 >>> app.is_node_render_path_locked(nodes[0]) 
 ```
+
+### convert_to_write_nodes()
+
+Convert all Shotgun write nodes found in the current Script to regular Nuke Write nodes.  Additional toolkit information will be stored on user knobs named 'tk_*'
+
+`None` convert_to_write_nodes()
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> app.convert_to_write_nodes() 
+```
+
+### convert_from_write_nodes()
+
+Convert all regular Nuke Write nodes that have previously been converted from Shotgun Write nodes, back into Shotgun Write nodes.
+
+`None` convert_from_write_nodes()
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> app.convert_from_write_nodes() 
+```
+
+### process_placeholder_nodes()
+
+Convert any placeholder nodes into full Shotgun Write Nodes.  This is primarily used to convert placeholder nodes created by the Hiero Toolkit script exporter when a script is first opened in Nuke.
+
+`None` process_placeholder_nodes()
+
+**Example**
+```python
+>>> import sgtk
+>>> eng = sgtk.platform.current_engine()
+>>> app = eng.apps["tk-nuke-writenode"]
+>>> app.process_placeholder_nodes() 
+```
+
+
+
+
