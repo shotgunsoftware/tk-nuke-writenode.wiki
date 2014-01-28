@@ -7,13 +7,11 @@ questions about a particular release, don't hesitate to contact our support team
 Numerous changes, improvements and fixes
 
 *Details:*
-*New Features:*
 - Added ability to switch between profiles without having to delete/recreate the node
 - New conversion methods on the app to convert to/from regular Nuke Write nodes
 - Added support for separate proxy render & publish templates
 - Addition of copy-path button
 - Improvements to the behaviour of the channel knob including addition of the option to drive it from the node name
-*Fixes:*
 - Nuke scripts are no longer left in a modified state immediately after opening
 - Fixed issues with threading evaluation during rendering that could cause frames not to render
 - Added missing knobs from regular Write nodes (e.g. Reading)
