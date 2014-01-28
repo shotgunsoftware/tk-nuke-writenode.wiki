@@ -3,6 +3,26 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.0
+Numerous changes, improvements and fixes
+
+*Details:*
+*New Features:*
+- Added ability to switch between profiles without having to delete/recreate the node
+- New conversion methods on the app to convert to/from regular Nuke Write nodes
+- Added support for separate proxy render & publish templates
+- Addition of copy-path button
+- Improvements to the behaviour of the channel knob including addition of the option to drive it from the node name
+*Fixes:*
+- Nuke scripts are no longer left in a modified state immediately after opening
+- Fixed issues with threading evaluation during rendering that could cause frames not to render
+- Added missing knobs from regular Write nodes (e.g. Reading)
+- Removed the counter-intuitive auto-node-naming feature - new Shotgun Write nodes are now just named ShotgunWrite#
+- Disabling a Shotgun Write node now behaves as expected
+- Fixed issues stopping cacheing from working effectively in Nuke 7+
+- Relaxed template field requirements to allow additional fields to be used from the work file template in the render path
+- Improved warning messages/handling when something is wrong
+
 # v0.1.11
 Added support for ShotgunWriteNodePlaceholder
 
@@ -36,6 +56,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
