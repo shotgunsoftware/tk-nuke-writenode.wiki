@@ -118,7 +118,20 @@ def init_sgtk(studio_root, default_work_area_path):
         
         import sgtk
         tk = sgtk.Sgtk(default_work_area_path)
+
+        # create a context from the work path:
         ctx = tk.context_from_path(work_area_path)
+
+        # Handle the case where the path doesn't include 
+        # a Step but does include a Task.  Typically, we 
+        # want Toolkit to initialise with the <entity>_step.yml 
+        # environment if there is one so if possible we 
+        # want the context to contain a Step:
+        if not ctx.step and ctx.task:
+            # create a new context from the previous context's Task:
+            ctx = tk.context_from_entity("Task", ctx.task["id"])
+
+        # Start the tk-nuke engine with this context:
         sgtk.platform.start_engine("tk-nuke", tk, ctx)
     except Exception, e:
         print "Failed to start Toolkit Engine - %s" % e
