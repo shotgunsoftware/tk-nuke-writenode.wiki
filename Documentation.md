@@ -80,7 +80,24 @@ The following example init.py script should be placed in one of these locations 
 #
 #   http://docs.thefoundry.co.uk/nuke/63/pythondevguide/startup.html
 #
-def init_sgtk(studio_root, default_work_area_path):
+
+# Tell the script where the Toolkit Core API is installed.
+# This is often referred to as the 'studio' location.
+# Don't forget back slashes in the windows path!
+
+SGTK_STUDIO_LOCATION_LINUX   = "/mnt/software/shotgun/studio"
+SGTK_STUDIO_LOCATION_MAC     = "/mnt/software/shotgun/studio"
+SGTK_STUDIO_LOCATION_WINDOWS = "z:\\mnt\\software\\shotgun\\studio"
+
+# Tell the script where the project root is located. 
+# This location will be used if no .nk file is specified on the command line
+
+SGTK_DEFAULT_WORK_AREA_LINUX   = "/mnt/projects/my_project"
+SGTK_DEFAULT_WORK_AREA_MAC     = "/mnt/projects/my_project"
+SGTK_DEFAULT_WORK_AREA_WINDOWS = "z:\\mnt\\projects\\my_project"
+
+
+def init_sgtk():
     """
     Minimal setup to ensure the tk-nuke engine is up
     and running when Nuke is started outside or the
@@ -88,8 +105,16 @@ def init_sgtk(studio_root, default_work_area_path):
     """    
     import sys, os
 
+    studio_map = {"linux2": SGTK_STUDIO_LOCATION_LINUX,
+                  "win32":  SGTK_STUDIO_LOCATION_WINDOWS,
+                  "darwin": SGTK_STUDIO_LOCATION_MAC }
+
+    work_area_map = {"linux2": SGTK_DEFAULT_WORK_AREA_LINUX,
+                     "win32":  SGTK_DEFAULT_WORK_AREA_WINDOWS,
+                     "darwin": SGTK_DEFAULT_WORK_AREA_MAC }
+
     # make sure sgtk module can be found in the python path:
-    core_python_path = os.path.abspath(os.path.join(studio_root, "tank/install/core/python"))
+    core_python_path = os.path.join(studio_map[sys.platform], "install", "core", "python")
     if core_python_path not in sys.path: 
         sys.path.append(core_python_path)
 
@@ -104,42 +129,27 @@ def init_sgtk(studio_root, default_work_area_path):
         # tk-nuke engine is running which will handle all 
         # engine & context management from now on
         return
-    
+
     # initialize tk-nuke engine:
     try:
         # Determine the work area path that will be used to
         # create the initial context the engine will be
         # started with.  If a file path was specified on the
         # command line then this will be sys.argv[0]
-        work_area_path = default_work_area_path
+        work_area_path = work_area_map[sys.platform]
         if len(sys.argv) > 0 and sys.argv[0].endswith(".nk") and os.path.exists(sys.argv[0]):
             # file path was passed through the command line
             work_area_path = sys.argv[0] 
-        
+
         import sgtk
-        tk = sgtk.Sgtk(default_work_area_path)
-
-        # create a context from the work path:
+        tk = sgtk.sgtk_from_path(work_area_path)
         ctx = tk.context_from_path(work_area_path)
-
-        # Handle the case where the path doesn't include 
-        # a Step but does include a Task.  Typically, we 
-        # want Toolkit to initialise with the <entity>_step.yml 
-        # environment if there is one so if possible we 
-        # want the context to contain a Step:
-        if not ctx.step and ctx.task:
-            # create a new context from the previous context's Task:
-            ctx = tk.context_from_entity("Task", ctx.task["id"])
-
-        # Start the tk-nuke engine with this context:
         sgtk.platform.start_engine("tk-nuke", tk, ctx)
     except Exception, e:
         print "Failed to start Toolkit Engine - %s" % e
 
-# pass in sensible values for studio_root & default_work_area_path
-studio_root = "/studio_root" # The location of the Toolkit code on disk
-default_work_area_path = "/project_root/my_project" # The default work area to be used if no .nk file is specified on the command line
-init_sgtk(studio_root, default_work_area_path)
+init_sgtk()
+
 ```
 
 You will need to modify this script to provide your specific studio/code and project roots - you may also need to extend this if your configuration is more complex than this example or you are passing a python script to the command line using the `-t` flag instead of a nuke (.nk) script.
@@ -518,7 +528,6 @@ Convert any placeholder nodes into full Shotgun Write Nodes.  This is primarily 
 >>> app = eng.apps["tk-nuke-writenode"]
 >>> app.process_placeholder_nodes() 
 ```
-
 
 
 
