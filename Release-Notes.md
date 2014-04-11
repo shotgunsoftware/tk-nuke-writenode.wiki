@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.5
+Added debug functions to the app to forcibly enable/disable path evaluation.
+
 # v1.0.4
 Performance improvements during rendering and playback
 
