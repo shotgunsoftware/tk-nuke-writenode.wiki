@@ -3,6 +3,13 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.6
+Renamed 'channel' to 'output' as channel conflicts with other Nuke terminology
+
+*Details:*
+- The channel key in templates is still supported for backwards compatibility but the new 'output' key can now be used instead.
+- The behaviour remains unchanged.
+
 # v1.0.5
 Added debug functions to the app to forcibly enable/disable path evaluation.
 
@@ -69,6 +76,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
