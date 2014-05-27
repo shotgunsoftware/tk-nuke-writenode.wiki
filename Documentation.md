@@ -27,6 +27,7 @@ To reset a render path, either version-up the scene using the Work-files app's '
 The Shotgun Write Node wraps Nuke's built-in write node, so any format supported by Nuke can be used with the app and additional nodes can be added via configuration.  The simplest way to start is to set up a simple Nuke write node with the parameters you want. For the example, let's imagine you are doing 16-bit tifs with LZW compression. If you look at your Nuke script in a text editor, the write node will look something like this:
 
 ```
+...
 Write {
     file /Users/ryanmayeda/Desktop/test.%04d.tif
     file_type tiff
@@ -37,13 +38,16 @@ Write {
     xpos -145
     ypos -61
 }
+...
 ```
-The text will tell you what the parameter names and values you need are. In this case it's `datatype` and `compression`. Next, go into your environment configuration (for example: `/path/to/pipeline/config/env/shot.yml`). Find the area where the `tk-nuke-writenode` app is configured, and add another Write Node, with these two parameters in the `settings`:
+The text will tell you what the parameter names and values you need are. In this case it's `datatype` and `compression`. Next, go into your environment configuration (for example: `/path/to/pipeline/config/env/shot_step.yml`) and find the area where the `tk-nuke-writenode` app is configured.  Add another Write Node, with these two parameters in the `settings`:
 
 ```yaml
+...
 tk-nuke-writenode:
   location: {name: tk-nuke-writenode, type: app_store, version: v0.1.6}
   template_script_work: nuke_shot_work
+  ...
   write_nodes:
   - file_type: exr
     ...
@@ -53,14 +57,38 @@ tk-nuke-writenode:
     name: Mono Tif
     publish_template: nuke_shot_render_pub_mono_tif
     render_template: nuke_shot_render_mono_tif
+    proxy_publish_template: null
+    proxy_render_template: null
     settings: {datatype: 16 bit, compression: LZW}
     tank_type: Rendered Image
-```
+    tile_color: []
+...
 The updated configuration will then result in the additional Shotgun Write Node appearing in Nuke:
 
 <center>
 ![Add New](images/write_node_add_new.png)
 </center>
+
+Another example, showing how to add a Shotgun Write Node that outputs to JPEG with 0.5 compression and a 4:2:2 sub-sampling is shown below:
+
+```yaml
+...
+tk-nuke-writenode:
+  ...
+  write_nodes:
+    - file_type: jpeg
+      name: Compressed JPEG
+      publish_template: nuke_shot_render_pub_jpeg
+      render_template: nuke_shot_render_jpeg
+      proxy_publish_template: null
+      proxy_render_template: null
+      settings: {_jpeg_quality: 0.5, _jpeg_sub_sampling: "4:2:2"}
+      tank_type: Rendered Image
+      tile_color: []
+...
+```
+
+__Note:__ Be sure to add any new templates (e.g. nuke_shot_render_jpeg) to your `templates.yml` file which can be found in your project's configuration (`<configuration root>/config/core/templates.yml`).
 
 # Render Farm Integration 1
 
@@ -528,6 +556,5 @@ Convert any placeholder nodes into full Shotgun Write Nodes.  This is primarily 
 >>> app = eng.apps["tk-nuke-writenode"]
 >>> app.process_placeholder_nodes() 
 ```
-
 
 
