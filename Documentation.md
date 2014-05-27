@@ -41,7 +41,6 @@ Write {
 ...
 ```
 The text will tell you what the parameter names and values you need are. In this case it's `datatype` and `compression`. Next, go into your environment configuration (for example: `/path/to/pipeline/config/env/shot_step.yml`) and find the area where the `tk-nuke-writenode` app is configured.  Add another Write Node, with these two parameters in the `settings`:
-
 ```yaml
 ...
 tk-nuke-writenode:
@@ -63,6 +62,7 @@ tk-nuke-writenode:
     tank_type: Rendered Image
     tile_color: []
 ...
+```
 The updated configuration will then result in the additional Shotgun Write Node appearing in Nuke:
 
 <center>
@@ -70,7 +70,6 @@ The updated configuration will then result in the additional Shotgun Write Node 
 </center>
 
 Another example, showing how to add a Shotgun Write Node that outputs to JPEG with 0.5 compression and a 4:2:2 sub-sampling is shown below:
-
 ```yaml
 ...
 tk-nuke-writenode:
@@ -87,7 +86,6 @@ tk-nuke-writenode:
       tile_color: []
 ...
 ```
-
 __Note:__ Be sure to add any new templates (e.g. nuke_shot_render_jpeg) to your `templates.yml` file which can be found in your project's configuration (`<configuration root>/config/core/templates.yml`).
 
 # Render Farm Integration 1
