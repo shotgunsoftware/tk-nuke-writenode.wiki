@@ -69,6 +69,10 @@ The updated configuration will then result in the additional Shotgun Write Node 
 ![Add New](images/write_node_add_new.png)
 </center>
 
+__Note:__ Be sure to add any new templates (e.g. nuke_shot_render_mono_tif) to your `templates.yml` file which can be found in your project's configuration (`<configuration root>/config/core/templates.yml`).
+
+LINKBOX_DOC:4:Read this doc for more information about templates.
+
 Another example, showing how to add a Shotgun Write Node that outputs to JPEG with 0.5 compression and a 4:2:2 sub-sampling is shown below:
 ```yaml
 ...
@@ -86,7 +90,6 @@ tk-nuke-writenode:
       tile_color: []
 ...
 ```
-__Note:__ Be sure to add any new templates (e.g. nuke_shot_render_jpeg) to your `templates.yml` file which can be found in your project's configuration (`<configuration root>/config/core/templates.yml`).
 
 # Render Farm Integration 1
 
@@ -554,5 +557,4 @@ Convert any placeholder nodes into full Shotgun Write Nodes.  This is primarily 
 >>> app = eng.apps["tk-nuke-writenode"]
 >>> app.process_placeholder_nodes() 
 ```
-
 
