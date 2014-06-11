@@ -3,6 +3,12 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.8
+File type & settings are now retained after node creation
+
+*Details:*
+Previously this information would be lost after the script was first saved and never re-populated from the profile in the environment.  This is now fixed so that the file type and settings are always updated to match the current profile!
+
 # v1.0.7
 User experience improvements
 
@@ -83,6 +89,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
