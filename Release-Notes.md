@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.10
+Top level knobs/settings are no longer reset on file open!
+
+*Details:*
+
+- Previously specifying a setting for a profile that is represented by a top-level knob on the Shotgun Write node would result in that knob being reset every time the script is loaded.  This has bnow been fixed so that the knob will only get set at node creation or when the profile on the node is changed.
+
+
 # v1.0.9
 add date fields YYYY, DD, MM for use in render path templates
 
@@ -95,6 +103,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
