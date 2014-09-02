@@ -3,6 +3,13 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.12
+Fixed render path update when it contains width or height.
+
+*Details*
+
+- There was a bug that was stopping the render path from updating the width and height keys when the render size was changed for a script.  This has now been fixed.
+
 # v1.0.11
 Fixed various initialisation issues.
 
