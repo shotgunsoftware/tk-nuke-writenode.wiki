@@ -171,8 +171,14 @@ def init_sgtk():
             work_area_path = sys.argv[0] 
 
         import sgtk
+        # instantiate an sgtk instance from the current work area path:
         tk = sgtk.sgtk_from_path(work_area_path)
+        # make sure we have synchronised the file system structure from
+        # Shotgun (for core v0.15 and above):
+        tk.synchronize_filesystem_structure()
+        # build a context from the work area path:
         ctx = tk.context_from_path(work_area_path)
+        # Finally, attempt to start the engine for this context:
         sgtk.platform.start_engine("tk-nuke", tk, ctx)
     except Exception, e:
         print "Failed to start Toolkit Engine - %s" % e
@@ -557,4 +563,3 @@ Convert any placeholder nodes into full Shotgun Write Nodes.  This is primarily 
 >>> app = eng.apps["tk-nuke-writenode"]
 >>> app.process_placeholder_nodes() 
 ```
-
