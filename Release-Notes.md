@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.13
+Bug fixes
+
+*Details:*
+
+- Fixed problem where the conversion from Nuke write nodes back to Shotgun write nodes wasn't updating the profile drop-down menu correctly.  TThis mmade it look like the wrong profile was being used.
+- Fixed an issue that stopped the 'Reset Path' button and warning being visible when the render path no longer matches the cached render path!  This made it difficult to reset the render path if for some reason it had become locked.
+
+
 # v1.0.12
 Fixed render path update when it contains width or height.
 
@@ -118,6 +127,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
