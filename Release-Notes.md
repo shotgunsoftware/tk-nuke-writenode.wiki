@@ -8,7 +8,7 @@ Bug fixes
 
 *Details:*
 
-- Fixed problem where the conversion from Nuke write nodes back to Shotgun write nodes wasn't updating the profile drop-down menu correctly.  TThis mmade it look like the wrong profile was being used.
+- Fixed problem where the conversion from Nuke write nodes back to Shotgun write nodes wasn't updating the profile drop-down menu correctly.  This made it look like the wrong profile was being used.
 - Fixed an issue that stopped the 'Reset Path' button and warning being visible when the render path no longer matches the cached render path!  This made it difficult to reset the render path if for some reason it had become locked.
 
 
