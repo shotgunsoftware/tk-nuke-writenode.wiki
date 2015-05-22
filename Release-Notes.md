@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.14
+Fix for incorrect proxy path setting when converting to Write nodes
+
+*Details:*
+
+If no render_proxy_template is specified in the settings, this fix ensures that when converting to Nuke Write nodes, the proxy value is empty. Previously it was being set to the render_template path.
+
+
 # v1.0.13
 Bug fixes
 
@@ -127,6 +135,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
