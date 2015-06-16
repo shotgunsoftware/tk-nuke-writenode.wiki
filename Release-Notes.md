@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.15
+Stopped un-handled exception from being raised when computing the render path in an un-saved script
+
 # v1.0.14
 Fix for incorrect proxy path setting when converting to Write nodes
 
@@ -135,6 +138,8 @@ Added interface to app to check if a write node's render path is currently locke
 
 # v0.1.2
 First release to the Tank Store.
+
+
 
 
 
