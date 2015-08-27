@@ -61,6 +61,7 @@ tk-nuke-writenode:
     settings: {datatype: 16 bit, compression: LZW}
     tank_type: Rendered Image
     tile_color: []
+    promote_write_knobs: []
 ...
 ```
 The updated configuration will then result in the additional Shotgun Write Node appearing in Nuke:
@@ -73,7 +74,7 @@ __Note:__ Be sure to add any new templates (e.g. nuke_shot_render_mono_tif) to y
 
 LINKBOX_DOC:4:Read this doc for more information about templates.
 
-Another example, showing how to add a Shotgun Write Node that outputs to JPEG with 0.5 compression and a 4:2:2 sub-sampling is shown below:
+Another example, showing how to add a Shotgun Write Node that outputs to JPEG with 0.5 compression and a 4:2:2 sub-sampling is shown below. This profile also makes use of the "promote_write_knobs" option to promote the jpeg quality knob to the gizmo's user interface. This allows the profile to set the default value for quality, but also provide the user the slider to alter that setting themselves:
 ```yaml
 ...
 tk-nuke-writenode:
@@ -88,6 +89,7 @@ tk-nuke-writenode:
       settings: {_jpeg_quality: 0.5, _jpeg_sub_sampling: "4:2:2"}
       tank_type: Rendered Image
       tile_color: []
+      promote_write_knobs: [_jpeg_quality]
 ...
 ```
 
