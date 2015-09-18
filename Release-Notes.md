@@ -3,6 +3,13 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.18
+Allows the promotion of write-node knobs to the gizmo's UI.
+
+*Details:*
+
+Exposes a new profile config option "promote_write_knobs", which can take a list of knob names to promote from the gizmo's internal write node up to the top-level user interface. These knobs can be file-type specific knobs as long as the knobs promoted come from the file type utilized by the profile. 
+
 # v1.0.17
 Allows the promotion of write-node knobs to the gizmo's UI.
 
