@@ -93,6 +93,10 @@ tk-nuke-writenode:
 ...
 ```
 
+## Promoting Write Knobs
+
+As shown in the profile example above, knobs from the encapsulated write node can be promoted to become visible in the Shotgun Write Node's properties panel. The promoted write knobs are defined as part of a profile and are identified by knob name. Multiple knobs may be promoted.
+
 # Render Farm Integration 1
 
 It's common for studios to use a render farm running job management tools (e.g. Deadline) which would typically launch Nuke directly when rendering.  Because this is outside of the Shotgun environment, the tk-nuke-writenode app and the Write Node gizmo will not be found without some additional help.
