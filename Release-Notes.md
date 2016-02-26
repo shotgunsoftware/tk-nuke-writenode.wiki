@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.1.2
+Updates output name during paste operations.
+
+*Details:*
+
+When copy/pasting a node that has the "use node name" option checked on to
+force the output name to match the node name, the output name will now be
+updated to match the new name of the pasted node.
+
 # v1.1.1
 Resolves regression related to file and proxy paths.
 
