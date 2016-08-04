@@ -4,7 +4,7 @@ bugs we have fixed, features we have added and things that may have changed. If 
 questions about a particular release, don't hesitate to contact our support team!
 
 # v1.1.3
-Resolves a ValueError raised by Nuke's colorspaces.py module.
+Resolves a ValueError raised by Nuke's colorspaces.py module in Nuke 10.0.
 
 *Details:*
 
