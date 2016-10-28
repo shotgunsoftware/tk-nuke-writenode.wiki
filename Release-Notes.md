@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.2.0
+Adds a Python tab that's the equivalent of the encapsulated Write node's.
+
 # v1.1.6
 Re-caches the work file template on context change.
 
