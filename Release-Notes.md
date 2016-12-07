@@ -3,6 +3,13 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.2.1
+Addresses one case of the infamous "PythonObject" attachment ValueError raised by Nuke 10.0.
+
+*Details:*
+
+In Nuke 10.0, we've seen a number of cases where, as Foundry support explains, the root node for a node graph can be in a state where it's initialized, but doesn't yet have a PythonObject associated with it. This cases some operations from Python to trigger the raising of a ValueError stating that no PythonObject is associated with the node. This exception is not raised in the Python event loop that custom code is running in, which means the user-written code, like tk-nuke-writenode's handler.py, can't catch that exception and handle it gracefully. The workaround to one of these situations is included here, which is to delay the node creation callback by a short period of time to allow Nuke the chance to complete the initialization of the Python portion of the graph's root node.
+
 # v1.2.0
 Adds a Python tab that's the equivalent of the encapsulated Write node's.
 
