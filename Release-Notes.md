@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.3.0
+**2018-Jan-15**
+
+Fixes preservation of promoted knob settings between sessions, and adds a new public method to the API.
+
+*Details:*
+- Promoted write knobs maintain their settings across Nuke sessions.
+- Addressing the "a pythonObject is not attached to a node" ValueError exception using a generator.
+- Adds a new public method to the API for creating node instances programmatically.
+
 # v1.2.0
 Adds a Python tab that's the equivalent of the encapsulated Write node's.
 
