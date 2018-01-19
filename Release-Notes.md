@@ -4,6 +4,15 @@ bugs we have fixed, features we have added and things that may have changed. If 
 questions about a particular release, don't hesitate to contact our support team!
 
 # v1.3.0
+**2018-Jan-19**
+
+Reverts a portion of the v1.3.0 release related to resolving a ValueError raised by Nuke in some situation on file open.
+
+*Details:*
+
+The portion of the 1.3.0 release that resolved a PythonObject ValueError from Nuke in some situation on file read has been reverted. The change required to fix that issue had unforeseen consequences for some clients when rendering in a farm context.
+
+# v1.3.0
 **2018-Jan-15**
 
 Fixes preservation of promoted knob settings between sessions, and adds a new public method to the API.
