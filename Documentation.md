@@ -97,118 +97,15 @@ tk-nuke-writenode:
 
 As shown in the profile example above, knobs from the encapsulated write node can be promoted to become visible in the Shotgun Write Node's properties panel. The promoted write knobs are defined as part of a profile and are identified by knob name. Multiple knobs may be promoted.
 
-# Render Farm Integration 1
+# Render Farm Integration
 
-It's common for studios to use a render farm running job management tools (e.g. Deadline) which would typically launch Nuke directly when rendering.  Because this is outside of the Shotgun environment, the tk-nuke-writenode app and the Write Node gizmo will not be found without some additional help.
+It's common for studios to use a render farm that runs job management tools such as [Deadline](https://deadline.thinkboxsoftware.com/),  which typically launch Nuke directly when rendering. Because these tools do not launch Nuke in a Shotgun-aware way (e.g., via Desktop or the `tank` command), the Shotgun write node does not have the information it needs to run. We offer a couple options to get around this limitation.
 
-Whilst we are experimenting with a more complete solution, the following is a minimal bootstrap of the tk-nuke engine so that Shotgun Write Nodes behave as expected.
+## Convert Shotgun write nodes to standard Nuke write nodes
 
-## Bootstrap the Shotgun Pipeline Toolkit engine using init.py
+A simple solution is to convert Shotgun write nodes to regular Nuke write nodes before sending the script to be rendered. There is a `convert_to_write_nodes()` method that performs this conversion available on the `tk-nuke-writenode` app.
 
-Nuke will run any `init.py` scripts found in it's plug-in path - see [here http://docs.thefoundry.co.uk/nuke/63/pythondevguide/startup.html
-] for more details.  
-
-The following example init.py script should be placed in one of these locations and this will ensure that the tk-nuke engine is loaded correctly.
-
-```python
-# Save this file as init.py in your nuke plug-in path as described here:
-#
-#   http://docs.thefoundry.co.uk/nuke/63/pythondevguide/startup.html
-#
-
-# Tell the script where the Toolkit Core API is installed.
-# This is often referred to as the 'studio' location.
-# Don't forget back slashes in the windows path!
-
-SGTK_STUDIO_LOCATION_LINUX   = "/mnt/software/shotgun/studio"
-SGTK_STUDIO_LOCATION_MAC     = "/mnt/software/shotgun/studio"
-SGTK_STUDIO_LOCATION_WINDOWS = "z:\\mnt\\software\\shotgun\\studio"
-
-# Tell the script where the project root is located. 
-# This location will be used if no .nk file is specified on the command line
-
-SGTK_DEFAULT_WORK_AREA_LINUX   = "/mnt/projects/my_project"
-SGTK_DEFAULT_WORK_AREA_MAC     = "/mnt/projects/my_project"
-SGTK_DEFAULT_WORK_AREA_WINDOWS = "z:\\mnt\\projects\\my_project"
-
-
-def init_sgtk():
-    """
-    Minimal setup to ensure the tk-nuke engine is up
-    and running when Nuke is started outside or the
-    Tank command or Shotgun context menus 
-    """    
-    import sys, os
-
-    studio_map = {"linux2": SGTK_STUDIO_LOCATION_LINUX,
-                  "win32":  SGTK_STUDIO_LOCATION_WINDOWS,
-                  "darwin": SGTK_STUDIO_LOCATION_MAC }
-
-    work_area_map = {"linux2": SGTK_DEFAULT_WORK_AREA_LINUX,
-                     "win32":  SGTK_DEFAULT_WORK_AREA_WINDOWS,
-                     "darwin": SGTK_DEFAULT_WORK_AREA_MAC }
-
-    # make sure sgtk module can be found in the python path:
-    core_python_path = os.path.join(studio_map[sys.platform], "install", "core", "python")
-    if core_python_path not in sys.path: 
-        sys.path.append(core_python_path)
-
-    # Check that we need to start the engine:
-    if "TANK_ENGINE" in os.environ:
-        # tk-nuke engine is going to be set up by
-        # tk-multi-launchapp so we don't need to bother
-        return
-
-    # Check that the engine isn't already running
-    if "TANK_NUKE_ENGINE_MOD_PATH" in os.environ:
-        # tk-nuke engine is running which will handle all 
-        # engine & context management from now on
-        return
-
-    # initialize tk-nuke engine:
-    try:
-        # Determine the work area path that will be used to
-        # create the initial context the engine will be
-        # started with.  If a file path was specified on the
-        # command line then this will be sys.argv[0]
-        work_area_path = work_area_map[sys.platform]
-        if len(sys.argv) > 0 and sys.argv[0].endswith(".nk") and os.path.exists(sys.argv[0]):
-            # file path was passed through the command line
-            work_area_path = sys.argv[0] 
-
-        import sgtk
-        # instantiate an sgtk instance from the current work area path:
-        tk = sgtk.sgtk_from_path(work_area_path)
-        # make sure we have synchronised the file system structure from
-        # Shotgun (for core v0.15 and above):
-        tk.synchronize_filesystem_structure()
-        # build a context from the work area path:
-        ctx = tk.context_from_path(work_area_path)
-        # Finally, attempt to start the engine for this context:
-        sgtk.platform.start_engine("tk-nuke", tk, ctx)
-    except Exception, e:
-        print "Failed to start Toolkit Engine - %s" % e
-
-init_sgtk()
-
-```
-
-You will need to modify this script to provide your specific studio/code and project roots - you may also need to extend this if your configuration is more complex than this example or you are passing a python script to the command line using the `-t` flag instead of a nuke (.nk) script.
-
-## Deadline Specific
-
-Deadline can copy Nuke scripts to a temporary location when rendering.  This will cause problems with the Toolkit as the files will no longer be in a disk location that it recognises.  To disable this behaviour and load the scripts from their original location:
-
-1. In Deadline, navigate to Tools > Configure Plugin (In the super user mode) 
-2. Disable the option 'Enable Path Mapping'
-
-# Render Farm Integration 2
-
-If it's not possible to install Toolkit on the render farm then another option available is to convert Shotgun Write nodes to regular Nuke Write nodes before sending the script to be rendered.
-
-To facilitate this, there are two methods available on the `tk-nuke-writenode` app, **convert_to_write_nodes()** and **convert_from_write_nodes()**.
-
-To convert all Shotgun Write nodes in your script to regular Nuke Write nodes, run:
+To convert all Shotgun write nodes in a script to regular Nuke write nodes, run the following code inside Nuke:
 
 ```python
 import sgtk
@@ -218,8 +115,134 @@ if app:
     app.convert_to_write_nodes() 
 ```
 
-Whilst there is a corresponding **convert_from_write_nodes()** function available, to ensure data integrity it is recommended that this is only used for debugging and not as part of your pipeline.
+There is a corresponding `convert_from_write_nodes()` method available, but to ensure data integrity, we recommend that it only be used for debugging and not as part of your pipeline. Therefore, our suggested workflow is that you make a copy of the script to be rendered, perform the conversions on the copy, and submit the copy to the farm.
 
+## Bootstrap the Shotgun Pipeline Toolkit engine using init.py
+
+Nuke will run any `init.py` scripts found in its plugin path. This option consists of adding code to `init.py` that will perform a minimal bootstrap of the `tk-nuke` engine, so that Shotgun write nodes behave as expected on the render farm.
+
+There are a few steps to this workflow:
+First, a “pre-flight” submission script that runs in a Shotgun-aware Nuke session gets data that will be used to set the environment for your farm job.
+Next, additional environment variables used to authenticate the Shotgun session on the render farm are set by render farm administrators.
+Finally, an `init.py` with the Shotgun bootstrap code is placed in a location where the Nuke session on the render farm will detect and run it, bootstrapping the `tk-nuke` engine within the session, and allowing the Shotgun write nodes to function properly.
+
+### 1. Pre-flight submission script
+
+This approach assumes that artists are submitting farm jobs within a Shotgun-aware session of Nuke. At submission time, the following code should run. It pulls environment information like Toolkit context, Pipeline Configuration URI, Toolkit Core API location, etc. from the current Nuke session to populate a dictionary that will be passed to the render job, where it will be used to set environment variables.
+
+```python
+# Populating environment variables from running Nuke:
+# http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.create_engine_launcher
+current_engine = sgtk.platform.current_engine()
+launcher = sgtk.platform.create_engine_launcher(
+     current_engine.sgtk,
+     current_engine.context,
+     current_engine.name
+)
+
+# Get a dictionary with the following keys:
+# SHOTGUN_SITE: The Shotgun site url
+# SHOTGUN_ENTITY_TYPE: The Shotgun Entity type, e.g. Shot
+# SHOTGUN_ENTITY_ID: The Shotgun Entity id, e.g. 1234
+environment = launcher.get_standard_plugin_environment()
+
+# Get the current pipeline config descriptor
+environment["SHOTGUN_CONFIG_URI"] = current_engine.sgtk.configuration_descriptor.get_uri()
+
+# Get the current tk-core installation path
+environment["SHOTGUN_SGTK_MODULE_PATH"] = sgtk.get_sgtk_module_path()
+```
+
+Once you’ve gathered this information, you can pass it to your render submission tool. This process will vary depending on the render farm management system you’re using. Consult your farm management system documentation for more information on how to write render submission scripts.
+
+### 2. Shotgun authentication
+
+The bootstrap API’s ToolkitManager requires a script user in order to initialize. In our example, we’re assuming that your site name, script user, and script key exist as environment variables on the farm machine. Typically this is managed by the render farm administrator. Here are the environment variable names our code is expecting, with sample values:
+
+```
+SHOTGUN_SITE = “https://mysitename.shotgunstudio.com”
+SHOTGUN_FARM_SCRIPT_USER = “sg_api_user”
+SHOTGUN_FARM_SCRIPT_KEY = “xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx”
+```
+
+For more information on authentication, see our [developer documentation](http://developer.shotgunsoftware.com/tk-core/authentication.html).
+
+**A note on securing your script user:** It’s good practice to lock down the script user you use on the farm so that it doesn’t have admin-level permissions. [You can learn more about API user permissions here.](https://support.shotgunsoftware.com/hc/en-us/articles/219376228-API-user-permission-groups)
+
+### 3. The init.py script
+
+At this point, Toolkit environment data is being passed from the render submission tool, and authentication data is in environment variables on the render farm machine. The final piece to bootstrapping Toolkit within your render job is to place the following example `init.py` code in Nuke’s plugin path, so that Nuke will launch it at startup time. (See [the Foundry’s documentation on startup scripts](http://docs.thefoundry.co.uk/nuke/63/pythondevguide/startup.html) for more details.)
+
+```python
+# This script shows how a Toolkit as a plugin approach could be used to bootstrap
+# Toolkit in Nuke on the render farm.
+# http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit
+
+import sys
+import os
+
+# If your render nodes can access the same tk-core install location as
+# artist workstations, retrieve its path from the environment and ensure
+# it is in the PYTHONPATH
+TK_CORE_PATH = os.environ["SHOTGUN_SGTK_MODULE_PATH"]
+if TK_CORE_PATH not in sys.path:
+    sys.path.append(TK_CORE_PATH)
+
+# If your render nodes don’t have access to the Toolkit Core API in the same filesystem location as artist workstations, you have to make sure that it is available in the PYTHONPATH, so that render nodes can import it. An easy way 
+# to install tk-core in a centralized location is with pip. You can read more 
+# about it here:
+# http://developer.shotgunsoftware.com/tk-core/bootstrap.html#installing-the-sgtk-module-using-pip
+
+import sgtk
+
+# Authenticate using a pre-defined script user.
+sa = sgtk.authentication.ShotgunAuthenticator()
+
+# Here we retrieve credentials from environment variables, assuming a script user
+# will be used when rendering. This should be typically be handled by your render
+# farm administrators.
+SG_SITE_URL = os.environ["SHOTGUN_SITE"]
+SG_SCRIPT_USER = os.environ["SHOTGUN_FARM_SCRIPT_USER"]
+SG_SCRIPT_KEY = os.environ["SHOTGUN_FARM_SCRIPT_KEY"]
+user = sa.create_script_user(
+    api_script=SG_SCRIPT_USER,
+    api_key=SG_SCRIPT_KEY,
+    host=SG_SITE_URL
+)
+
+# Start up a Toolkit Manager with our script user
+mgr = sgtk.bootstrap.ToolkitManager(sg_user=user)
+
+# Set the base pipeline configuration from the environment variable:
+mgr.base_configuration = os.environ["SHOTGUN_CONFIG_URI"]
+
+# Disable Shotgun lookup to ensure that we are getting the Pipeline 
+# Configuration defined in SHOTGUN_CONFIG_URI, and not a dev or override
+# Pipeline Configuration defined in Shotgun.
+mgr.do_shotgun_config_lookup = False
+
+# Set a plugin id to indicate to the bootstrap that we are starting
+# up a standard Nuke integration
+mgr.plugin_id = "basic.nuke"
+
+# Retrieve the Toolkit context from environment variables:
+# SHOTGUN_SITE: The Shotgun site url
+# SHOTGUN_ENTITY_TYPE: The Shotgun Entity type, e.g. Shot
+# SHOTGUN_ENTITY_ID: The Shotgun Entity id, e.g. 1234
+sg_entity = mgr.get_entity_from_environment()
+
+# Now start up the Nuke engine for a given Shotgun Entity
+nuke_engine = mgr.bootstrap_engine("tk-nuke", entity=sg_entity)
+```
+
+You may need to extend this if your configuration is more complex than this example or if you are passing a Python script to the command line using the `-t` flag instead of a nuke (`.nk`) script.
+
+### Deadline-specific steps
+
+Deadline can copy Nuke scripts to a temporary location when rendering. This will cause problems with Toolkit as the files will no longer be in a disk location that it recognizes. To disable this behavior and load the scripts from their original location:
+
+1. In Deadline, navigate to Tools > Configure Plugin (In the super user mode) 
+2. Disable the 'Enable Path Mapping' option
 
 # Technical Details
 
