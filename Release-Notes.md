@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.3.2
+**2018-Jun-04**
+
+Addresses problems that arise from opening files in Nuke via the "recent files" menu option, plus a promoted write knobs fix.
+
+*Details:*
+
+When opening files from the "recent files" menu in Nuke, if the writenode app isn't configured in the current environment, the app would fail to properly set profiles on the gizmos on read. In addition, a flaw in the logic related to initializing promoted write knob values on launch was discovered and fixed.
+
 # v1.3.1
 **2018-Jan-19**
 
