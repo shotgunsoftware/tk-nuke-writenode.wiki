@@ -149,7 +149,7 @@ launcher = sgtk.platform.create_engine_launcher(
 environment = launcher.get_standard_plugin_environment()
 
 # Get the current pipeline config descriptor
-environment["SHOTGUN_CONFIG_URI"] = current_engine.sgtk.configuration_descriptor.get_uri()
+environment["SHOTGUN_CONFIG_URI"] = os.path.join(current_engine.sgtk.configuration_descriptor.get_uri(),"config")
 
 # Get the current tk-core installation path
 environment["SHOTGUN_SGTK_MODULE_PATH"] = sgtk.get_sgtk_module_path()
