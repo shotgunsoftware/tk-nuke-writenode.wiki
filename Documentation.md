@@ -110,7 +110,7 @@ A simple solution is to convert Shotgun write nodes to regular Nuke write nodes 
 There is a configuration option called `show_convert_actions` that can be added to the app's settings in the environment yml files. When you add the setting `show_convert_actions: True`, the *Convert SG Write Nodes to Write Nodes...* and *Convert Write Nodes back to SG format...* menu options become available.
 
 <center>
-![Write Convert Options](images/write_node_convert_menu_options.png)
+<img src='images/write_node_convert_menu_options.png' class='drop-shadow'>
 </center>
 
 However if you have any Shotgun Write node profiles defined that promote write knobs, then these menu options will be hidden even if the `show_convert_actions` is set to `True`. This is because at present the convert back functionality does not support promoted knobs.
