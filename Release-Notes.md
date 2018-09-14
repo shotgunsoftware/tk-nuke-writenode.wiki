@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.4.0
+**2018-Sep-14**
+
+Adds a new configurable option that exposes the API's convert methods as UI actions in the Shotgun Menu.
+
+*Details:*
+
+- Adds two new actions under the Shotgun menu that enable converting to and from Shotgun write nodes. These options can be enabled by setting the app setting `show_convert_actions: True`. However, they won't be shown if you are using promoted knobs in any of the Shotgun write node presets.
+- Shotgun write nodes converted to standard Nuke write nodes will now have the "create directories" option ticked on.
+
 # v1.3.2
 **2018-Jun-04**
 
