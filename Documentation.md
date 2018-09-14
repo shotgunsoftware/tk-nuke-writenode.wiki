@@ -103,7 +103,7 @@ It's common for studios to use a render farm that runs job management tools such
 
 ## Convert Shotgun write nodes to standard Nuke write nodes
 
-A simple solution is to convert Shotgun write nodes to regular Nuke write nodes before sending the script to be rendered. There are two options here 1. you can enable and use the convert menu options, or 2. you can use the API methods on the app.
+A simple solution is to convert the Shotgun write nodes to regular Nuke write nodes before sending the script to be rendered. There are two options 1. you can enable and use the convert menu options, 2. you can use the API convert methods on the app.
 
 #### Enabling the convert menu options
 
