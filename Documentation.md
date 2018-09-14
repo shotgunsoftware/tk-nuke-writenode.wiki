@@ -103,7 +103,19 @@ It's common for studios to use a render farm that runs job management tools such
 
 ## Convert Shotgun write nodes to standard Nuke write nodes
 
-A simple solution is to convert Shotgun write nodes to regular Nuke write nodes before sending the script to be rendered. There is a `convert_to_write_nodes()` method that performs this conversion available on the `tk-nuke-writenode` app.
+A simple solution is to convert Shotgun write nodes to regular Nuke write nodes before sending the script to be rendered. There are two options here 1. you can enable and use the convert menu options, or 2. you can use the API methods on the app.
+
+#### Enabling the convert menu options
+
+There is a configuration option called `show_convert_actions` that can be added to the app's settings in the environment yml files. When you add the setting `show_convert_actions: True`, the *Convert SG Write Nodes to Write Nodes...* and *Convert Write Nodes back to SG format...* menu options become available.
+
+[img place holder]
+
+However if you have any Shotgun Write node profiles defined that promote write knobs, then these menu options will be hidden even if the `show_convert_actions` is set to `True`. This is because at present the convert back functionality does not support promoted knobs.
+
+#### Using the API to Convert
+
+There is a `convert_to_write_nodes()` method that performs this conversion available on the `tk-nuke-writenode` app.
 
 To convert all Shotgun write nodes in a script to regular Nuke write nodes, run the following code inside Nuke:
 
